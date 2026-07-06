@@ -1,5 +1,7 @@
 # Free Download Manager for Fedora (RPM)
 
+> Forked and adapted from [victorsouzaleal/Free-Download-Manager-RPM](https://github.com/victorsouzaleal/Free-Download-Manager-RPM) — switched from `fpm` to `nfpm` for zero-dependency packaging.
+
 This project contains a script that downloads the official **Free Download Manager (FDM)** `.deb` package and converts it to a `.rpm` package for use in Fedora.
 
 ✅ Tested on Fedora 43 KDE Plasma
@@ -14,7 +16,7 @@ OR
 Clone the repository and run the script:
 ```bash
 git clone https://github.com/amrkmn/fdm.rpm.git
-cd Free-Download-Manager-RPM
+cd fdm.rpm
 chmod +x build-rpm.sh
 ./build-rpm.sh
 ```
