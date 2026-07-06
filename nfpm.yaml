@@ -1,0 +1,29 @@
+# nFPM is Not FPM — zero-dependency deb/rpm/apk packager written in Go
+# https://nfpm.goreleaser.com
+
+name: freedownloadmanager
+arch: amd64
+platform: linux
+version: ${VERSION}
+version_schema: none
+release: "1"
+license: Proprietary
+homepage: https://www.freedownloadmanager.org/
+description: |
+  Free Download Manager is a powerful, modern download accelerator and
+  organizer for Linux
+vendor: FreeDownloadManager.org
+maintainer: FreeDownloadManager.org <support@freedownloadmanager.org>
+
+depends:
+  - libtorrent
+  - qt5-qtbase
+
+contents:
+  - src: opt/freedownloadmanager
+    dst: /opt/freedownloadmanager
+  - src: usr/share
+    dst: /usr/share
+
+rpm:
+  compression: zstd

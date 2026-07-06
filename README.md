@@ -7,23 +7,30 @@ This project contains a script that downloads the official **Free Download Manag
 ## 🚀 How to
 
 You can download it directly through Workflow (you need to be logged in): 
-https://github.com/victorsouzaleal/Free-Download-Manager-RPM/actions/workflows/build.yml
+https://github.com/amrkmn/fdm.rpm/actions/workflows/build.yml
 
 OR
 
 Clone the repository and run the script:
 ```bash
-git clone https://github.com/victorsouzaleal/Free-Download-Manager-RPM.git
+git clone https://github.com/amrkmn/fdm.rpm.git
 cd Free-Download-Manager-RPM
 chmod +x build-rpm.sh
 ./build-rpm.sh
 ```
 
-After execution, the .rpm package will be available in the current directory.
+After execution, the .rpm package will be available in the `out/` directory.
 Installation example:
 ```bash
-sudo dnf install ./freedownloadmanager-*.rpm
+sudo dnf install ./out/freedownloadmanager-*.rpm
 ```
+
+## Requirements
+
+- `nfpm` — see [install docs](https://nfpm.goreleaser.com/docs/install/) or quick install:
+  ```bash
+  curl -sL https://github.com/goreleaser/nfpm/releases/download/v2.47.0/nfpm_2.47.0_Linux_$(uname -m).tar.gz | sudo tar xz -C /usr/local/bin nfpm
+  ```
 
 ---
 ⚠️ **Legal notice**:
@@ -34,5 +41,6 @@ sudo dnf install ./freedownloadmanager-*.rpm
 - The original developer of FDM has **no relation** to this project.
 
 
-The **fpm** utility, used for conversion, is free software under the MIT license.  
-It is automatically installed by the script if necessary.
+The **nfpm** utility (nFPM is Not FPM), used for packaging, is a zero-dependency Go binary under the MIT license.  
+It is automatically downloaded by the script if necessary.  
+https://github.com/goreleaser/nfpm

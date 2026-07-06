@@ -15,10 +15,12 @@ jobs:
       - name: Install dependencies
         run: |
           dnf update -y
-          dnf install -y wget binutils tar ruby rubygems rpm-build findutils which
+          dnf install -y binutils tar curl findutils which
 
-      - name: Install fpm
-        run: gem install --no-document fpm
+      - name: Install nfpm
+        run: |
+          TAG=$(curl -sL https://api.github.com/repos/goreleaser/nfpm/releases/latest | grep -oP '"tag_name":\s*"\K[^"]+')
+          curl -sL "https://github.com/goreleaser/nfpm/releases/download/${TAG}/nfpm_${TAG#v}_Linux_$(uname -m).tar.gz" | tar xz -C /usr/local/bin nfpm
 
       - name: Run build script
         run: bash ./build-rpm.sh
@@ -27,4 +29,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: freedownloadmanager-rpm
-          path: ./*.rpm
+          path: out/*.rpm
